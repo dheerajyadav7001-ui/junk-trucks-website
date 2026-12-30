@@ -391,6 +391,10 @@ export const FAQS: FaqItem[] = [
   {
     question: 'Do you offer same-day or next-day junk removal in Ottawa?',
     answer: 'Yes \u2014 we run active daily routes across Ottawa, Kanata, Nepean, Orl\u00e9ans, Westboro, Barrhaven, and surrounding areas. Book online or call us at (343) 777-0398 for same-day availability.'
+  },
+  {
+    question: 'Are you insured?',
+    answer: 'Yes. Junk Trucks is fully insured and WSIB-covered.'
   }
 ];
 

@@ -6,6 +6,7 @@ import { PRICES_PAGE } from '../../data/servicePages';
 import { useDocumentHead } from '../../utils/seo';
 import { breadcrumbSchema, faqSchema } from '../../utils/schema';
 import { trackEvent } from '../../utils/analytics';
+import { TRUST_LINE } from '../../config/trust';
 import { FaqList, NavigateFn, PriceTable, RelatedServices, ReviewsStrip } from './shared/blocks';
 
 export const PricesPage: React.FC<{ onNavigate: NavigateFn }> = ({ onNavigate }) => {
@@ -33,6 +34,7 @@ export const PricesPage: React.FC<{ onNavigate: NavigateFn }> = ({ onNavigate })
           <p className="text-base sm:text-lg text-slate-200 leading-relaxed">
             A single item starts from $85. Bigger jobs are priced by the space they take in the truck. The crew, the loading and the disposal are included.
           </p>
+          <p className="text-sm font-semibold text-[#FFB27A]">{TRUST_LINE}</p>
         </div>
       </section>
 

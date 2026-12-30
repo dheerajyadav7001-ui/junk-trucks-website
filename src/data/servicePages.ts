@@ -1,5 +1,6 @@
 import { FaqItem } from '../types';
 import { SERVICE_EXTRAS } from './servicePagesExtra';
+import { INSURED_FAQ, SAME_DAY_FAQ } from '../config/trust';
 
 // ─────────────────────────────────────────────────────────────────────────
 // WAVE 1 SERVICE PAGES (organic SEO pages — full site navigation)
@@ -732,7 +733,8 @@ const BASE_SERVICE_PAGES: ServicePageConfig[] = [
 // Merge in the extra sections and FAQs (see servicePagesExtra.ts).
 export const SERVICE_PAGES: ServicePageConfig[] = BASE_SERVICE_PAGES.map((p) => {
   const extra = SERVICE_EXTRAS[p.slug];
-  return extra ? { ...p, sections: [...p.sections, ...extra.sections], faqs: [...p.faqs, ...extra.faqs] } : p;
+  const merged = extra ? { ...p, sections: [...p.sections, ...extra.sections], faqs: [...p.faqs, ...extra.faqs] } : p;
+  return { ...merged, faqs: [...merged.faqs, INSURED_FAQ] };
 });
 
 export const PRICES_PAGE = {
@@ -769,6 +771,8 @@ export const PRICES_PAGE = {
       answer:
         'Send a photo or describe the job through the quote form, or call (343) 777-0398. We confirm the price before any work starts.',
     },
+    SAME_DAY_FAQ,
+    INSURED_FAQ,
   ] as FaqItem[],
 };
 

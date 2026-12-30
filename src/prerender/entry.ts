@@ -8,6 +8,7 @@ import { breadcrumbSchema, faqSchema, serviceSchema, blogPostSchema } from '../u
 import { BLOG_POSTS } from '../data/blogPosts';
 import { parseInline, stripInline } from '../utils/richText';
 import { BLOG_TITLE, BLOG_DESCRIPTION } from '../data/blogMeta';
+import { TRUST_LINE } from '../config/trust';
 
 export interface PrerenderRoute {
   path: string; // no leading slash, e.g. "furniture-removal-ottawa"
@@ -30,6 +31,8 @@ const inlineHtml = (t: string) =>
 const faqHtml = (faqs: { question: string; answer: string }[]) =>
   `<h2>Frequently asked questions</h2>` +
   faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(stripInline(f.answer))}</p>`).join('');
+
+const trustHtml = () => `<p>${esc(TRUST_LINE)}</p>`;
 
 const priceHtml = () =>
   `<h2>Junk removal prices in Ottawa</h2><ul>` +
@@ -109,7 +112,7 @@ export function getRoutes(): PrerenderRoute[] {
         ]),
       ],
       bodyHtml:
-        `<main><h1>${esc(p.h1)}</h1><p>${esc(p.heroSub)}</p>` +
+        `<main><h1>${esc(p.h1)}</h1><p>${esc(p.heroSub)}</p>` + trustHtml() +
         p.intro.map((t) => `<p>${esc(t)}</p>`).join('') +
         priceHtml() +
         p.sections
@@ -142,6 +145,7 @@ export function getRoutes(): PrerenderRoute[] {
     ],
     bodyHtml:
       `<main><h1>Junk Removal Prices in Ottawa</h1><p>A single item starts from $85. Bigger jobs are priced by the space they take in the truck.</p>` +
+      trustHtml() +
       priceHtml() +
       faqHtml(PRICES_PAGE.faqs) +
       `</main>`,
@@ -234,6 +238,7 @@ export const getHomeLinksHtml = () =>
   topNavHtml() +
   `<main><h1>Junk Removal in Ottawa</h1>` +
   `<p>Junk Trucks is a local Ottawa junk removal crew. Tell us what has to go, get an upfront price, and we do the lifting, loading and hauling. Single items start from $85.</p>` +
+  trustHtml() +
   `<h2>Junk removal services in Ottawa</h2>` +
   linkList(SERVICE_LINKS) +
   priceHtml() +

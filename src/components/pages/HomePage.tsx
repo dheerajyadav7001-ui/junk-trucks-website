@@ -1,3 +1,4 @@
+import { TRUST_LINE } from '../../config/trust';
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Truck, CheckCircle2, Phone, Star, 
@@ -111,6 +112,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <p className="text-base sm:text-lg text-slate-100 leading-relaxed text-balance [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">
               Ottawa's local crew. Small items? We'll take them <span className="text-white font-semibold">free with your booking.</span>
             </p>
+            <p className="text-sm sm:text-base font-semibold text-[#FFB27A] [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">{TRUST_LINE}</p>
 
             {/* Price highlight */}
             <div className="inline-block rounded-2xl bg-white/12 border border-white/30 backdrop-blur-md px-5 py-3 sm:px-6 sm:py-4 text-center lg:text-left shadow-[0_8px_30px_rgba(0,0,0,0.25)]">

@@ -91,7 +91,7 @@ export const ServicePage: React.FC<Props> = ({ config, onNavigate }) => {
                 <p key={p} className="text-base text-slate-700 leading-relaxed">{p}</p>
               ))}
               <ul className="space-y-2 pt-2">
-                {['Upfront price, confirmed before we load', 'The crew carries everything, you lift nothing', 'Usable items set aside for donation'].map((t) => (
+                {['Upfront price, confirmed before we load', 'The crew carries everything, you lift nothing', 'Usable items set aside for donation', 'Fully insured and WSIB-covered'].map((t) => (
                   <li key={t} className="flex items-start gap-2 text-sm font-medium text-slate-800">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
                     {t}
